@@ -1,17 +1,25 @@
+import SwiftData
 import SwiftUI
-import Playgrounds
 
 struct ContentView: View {
     var body: some View {
-        Text("Hello, world!")
-            .padding()
+        TabView {
+            Tab("Sessions", systemImage: "list.bullet") {
+                SessionsListView()
+            }
+            Tab("Trends", systemImage: "chart.xyaxis.line") {
+                TrendsView()
+            }
+            Tab("Settings", systemImage: "slider.horizontal.3") {
+                SettingsView()
+            }
+        }
     }
 }
 
 #Preview {
     ContentView()
-}
-
-#Playground {
-    _ = 1 + 2
+        .environment(SyncMonitor())
+        .modelContainer(for: [ExerciseType.self, Session.self, ExerciseSet.self], inMemory: true)
+        .preferredColorScheme(.dark)
 }
